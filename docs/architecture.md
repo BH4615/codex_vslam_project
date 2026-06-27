@@ -158,10 +158,9 @@ Use `vslam_msgs` for pipeline-specific data:
 | Message | Purpose | Initial Fields |
 | --- | --- | --- |
 | `FeatureArray` | Keypoints and descriptor metadata for one frame. | `std_msgs/Header header`, `uint32 frame_id`, keypoint arrays, descriptor encoding metadata |
-| `FeatureStats` | Feature extraction timing and counts. | frame id, algorithm, backend, keypoint count, elapsed ms |
+| `FrameStats` | Generic per-frame processing stats for feature, matcher, pose, and trajectory stages. | frame id, stage, algorithm, backend, input/output/inlier counts, elapsed ms, status |
 | `MatchArray` | Matches between two feature frames. | previous/current frame id, query/train indices, distance, inlier flag later |
-| `MatcherStats` | Matching timing and counts. | match count, retained count, elapsed ms |
-| `PoseStats` | Pose estimation diagnostics. | inlier count, reprojection/epipolar error, elapsed ms |
+| `RelativePose` | Relative pose estimate and pose diagnostics between two frames. | previous/current frame id, transform, covariance, match count, inlier count, errors, valid flag |
 | `OptimizerStats` | Optimizer diagnostics. | backend, input poses, output poses, iterations, elapsed ms, cost if available |
 
 Early stages can keep messages minimal. Add fields only when a downstream package needs them.

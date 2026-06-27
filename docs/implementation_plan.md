@@ -56,11 +56,12 @@ Tasks:
 - Create `src/` directory.
 - Create the three initial packages.
 - Add minimal custom messages:
+  - `FeaturePoint`
   - `FeatureArray`
-  - `FeatureStats`
+  - `Match`
   - `MatchArray`
-  - `MatcherStats`
-  - `PoseStats`
+  - `RelativePose`
+  - `FrameStats`
   - `OptimizerStats`
 - Add `vslam_common` with shared constants, small parameter helpers, and common type aliases only if needed.
 - Add a bringup launch file that declares `use_intra_process_comms`.
